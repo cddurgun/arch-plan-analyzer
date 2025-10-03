@@ -1,0 +1,456 @@
+# Turkish Building Codes - Gülbahçe Mahallesi & Karapınar Mevkii
+# Source: İzmir İli Urla İlçesi 1/1.000 Ölçekli Uygulama İmar Planı
+
+zone_types:
+
+  # 2.1.1 Geleneksel Dokusu Korunacak Yerleşik Alan (Traditional Settlement)
+  traditional_settlement:
+    code: "GDKY"
+    name: "Geleneksel Dokusu Korunacak Yerleşik Alan"
+    construction_order: "B-2"  # Bitişik Nizam (Attached)
+    min_building_depth_m: 7.0
+    max_block_length_m: 70.0
+    max_building_depth_m: 22.0
+    min_rear_setback_m: 2.0
+    front_setback_m: 0  # Cepheden mesafesiz
+    max_floors: 2
+    notes:
+      - "Bitişik nizam ile oluşan imar adalarında blok boyu 70m, bina derinliği 22m geçemez"
+      - "Adanın %50'sinden fazlası teşekkül etmişse mevcut binalar esas alınır"
+
+  # 2.1.2 Meskun Konut Alanı (Settled Residential)
+  settled_residential:
+    code: "MKA"
+    name: "Meskun Konut Alanı"
+    construction_order: "A-2"  # Ayrık Nizam (Detached)
+    max_height_m: 7.0
+    max_taks: 0.40
+    min_parcel_existing_m2: 300  # For existing buildings
+    min_parcel_new_m2: 500  # For new applications
+    max_floors: 2
+    setbacks:
+      notes: "Yönetmelik hükümlerine ve mevcut yapılaşma teşekküllerine göre belirlenir"
+    max_buildings_per_parcel_formula: "parcel_area / 500"
+
+  # 2.3 Gelişme Konut Alanları (Development Residential)
+  development_residential:
+    code: "GKA"
+    name: "Gelişme Konut Alanları"
+    far: 0.40  # Emsal (Floor Area Ratio)
+    max_floors: 2
+    min_parcel_m2: 500
+    setbacks:
+      front_m: 5.0
+      side_m: 3.0
+      rear_formula: "h/2"  # height/2
+    max_buildings_per_parcel_formula: "parcel_area / 500"
+
+  # 2.4 Ticaret Alanları (Commercial)
+  commercial:
+    code: "TİC"
+    name: "Ticaret Alanları"
+    far: 0.60
+    max_floors: 2
+    allowed_uses:
+      - "İş merkezleri"
+      - "Ofis-büro"
+      - "Çarşı"
+      - "Mağaza"
+      - "Alışveriş merkezleri"
+      - "Otel"
+      - "Sinema"
+      - "Tiyatro"
+      - "Restoran"
+      - "Gazino"
+
+  # 2.5 Ticaret - Konut Alanları (Commercial + Residential)
+  commercial_residential:
+    code: "TİCK"
+    name: "Ticaret - Konut Alanları"
+    min_parcel_m2: 500
+    ground_floor_use: "commercial"
+    upper_floors_use: "residential"
+    notes:
+      - "Zemin katta ticaret, üst katta konut"
+      - "Tek başına konut olarak kullanılamaz"
+
+  # 2.6 Otel Alanları (Hotel)
+  hotel:
+    code: "OTEL"
+    name: "Otel Alanları"
+    taks: 0.45
+    kaks: 0.90
+    max_floors: 3
+    notes:
+      - "Turizm Tesislerinin Belgelendirilmesi Yönetmeliği'ne uyulacak"
+
+  # 2.7 Günübirlik Tesis Alanları (Daily Facilities)
+  daily_facility:
+    code: "GT"
+    name: "Günübirlik Tesis Alanları"
+    far: 0.05
+    max_height_m: 4.50
+    max_height_with_mezzanine_m: 5.50
+    allowed_uses:
+      - "Plaj tesisleri"
+      - "Lokanta"
+      - "Çay bahçesi"
+      - "Spor tesisleri"
+
+  # 2.8 Belediye Hizmet Alanları (Municipality Services)
+  municipality_service:
+    code: "BHA"
+    name: "Belediye Hizmet Alanları"
+    far: 1.00
+    max_floors: 3
+    requires_approved_preliminary_project: true
+
+  # 2.8 Resmi Kurum Alanları (Official Institutions)
+  official_institution:
+    code: "RKA"
+    name: "Resmi Kurum Alanları"
+    far: 1.00
+    max_floors: 3
+    requires_approved_preliminary_project: true
+
+  # 2.8 İbadet Alanları (Religious)
+  religious:
+    code: "İBA"
+    name: "İbadet Alanları"
+    far: 1.00
+
+  # 2.9 Sosyal Tesis Alanları (Social Facilities)
+  social_facility:
+    code: "ST"
+    name: "Sosyal Tesis Alanları"
+    far: 1.00
+    max_floors: 3
+    allowed_uses:
+      - "Kreş"
+      - "Yurt"
+      - "Yaşlı bakımevi"
+      - "Engelli bakımevi"
+      - "Rehabilitasyon merkezi"
+
+  # 2.10 Kültürel Tesis Alanları (Cultural Facilities)
+  cultural_facility:
+    code: "KT"
+    name: "Kültürel Tesis Alanları"
+    far: 1.00
+    max_floors: 3
+    allowed_uses:
+      - "Kütüphane"
+      - "Sergi salonu"
+      - "Müze"
+      - "Sinema"
+      - "Tiyatro"
+
+  # 2.11 Eğitim Tesisleri (Education)
+  education:
+    code: "ET"
+    name: "Eğitim Tesisleri Alanları"
+    far: 1.00
+    max_floors: 3
+    requires_ministry_approval: true
+
+  # 2.12 Sağlık Tesis Alanları (Health)
+  health:
+    code: "STA"
+    name: "Sağlık Tesis Alanları"
+    far: 1.00
+    max_floors: 3
+    requires_ministry_approval: true
+
+# Compliance Rules
+compliance_rules:
+
+  # Residential rules
+  - rule_code: "RES-001"
+    title: "Minimum parcel size - settled residential existing"
+    severity: "high"
+    applicability:
+      zone_type: ["settled_residential"]
+      condition: "existing_building"
+    check:
+      metric: "parcel_area_m2"
+      operator: "gte"
+      value: 300
+    evidence:
+      how: "Measure parcel boundary area"
+
+  - rule_code: "RES-002"
+    title: "Minimum parcel size - settled residential new"
+    severity: "high"
+    applicability:
+      zone_type: ["settled_residential"]
+      condition: "new_application"
+    check:
+      metric: "parcel_area_m2"
+      operator: "gte"
+      value: 500
+    evidence:
+      how: "Measure parcel boundary area"
+
+  - rule_code: "RES-003"
+    title: "Maximum TAKS - settled residential"
+    severity: "high"
+    applicability:
+      zone_type: ["settled_residential"]
+    check:
+      metric: "taks"
+      operator: "lte"
+      value: 0.40
+    evidence:
+      how: "Building footprint area / parcel area"
+
+  - rule_code: "RES-004"
+    title: "Maximum height - settled residential"
+    severity: "high"
+    applicability:
+      zone_type: ["settled_residential"]
+    check:
+      metric: "building_height_m"
+      operator: "lte"
+      value: 7.0
+    evidence:
+      how: "Measure building height from ground to roof"
+
+  - rule_code: "RES-005"
+    title: "Minimum parcel size - development residential"
+    severity: "high"
+    applicability:
+      zone_type: ["development_residential"]
+    check:
+      metric: "parcel_area_m2"
+      operator: "gte"
+      value: 500
+    evidence:
+      how: "Measure parcel boundary area"
+
+  - rule_code: "RES-006"
+    title: "Maximum FAR - development residential"
+    severity: "high"
+    applicability:
+      zone_type: ["development_residential"]
+    check:
+      metric: "far"
+      operator: "lte"
+      value: 0.40
+    evidence:
+      how: "Total floor area / parcel area"
+
+  - rule_code: "RES-007"
+    title: "Front setback - development residential"
+    severity: "high"
+    applicability:
+      zone_type: ["development_residential"]
+    check:
+      metric: "front_setback_m"
+      operator: "gte"
+      value: 5.0
+    evidence:
+      how: "Distance from front property line to building facade"
+
+  - rule_code: "RES-008"
+    title: "Side setback - development residential"
+    severity: "high"
+    applicability:
+      zone_type: ["development_residential"]
+    check:
+      metric: "side_setback_m"
+      operator: "gte"
+      value: 3.0
+    evidence:
+      how: "Distance from side property line to building facade"
+
+  # Traditional settlement rules
+  - rule_code: "TRAD-001"
+    title: "Minimum building depth - traditional"
+    severity: "high"
+    applicability:
+      zone_type: ["traditional_settlement"]
+    check:
+      metric: "building_depth_m"
+      operator: "gte"
+      value: 7.0
+    evidence:
+      how: "Measure building depth perpendicular to street"
+
+  - rule_code: "TRAD-002"
+    title: "Maximum block length - traditional"
+    severity: "high"
+    applicability:
+      zone_type: ["traditional_settlement"]
+      construction_order: "B-2"
+    check:
+      metric: "block_length_m"
+      operator: "lte"
+      value: 70.0
+    evidence:
+      how: "Measure continuous attached building length"
+
+  - rule_code: "TRAD-003"
+    title: "Maximum building depth - traditional"
+    severity: "high"
+    applicability:
+      zone_type: ["traditional_settlement"]
+      construction_order: "B-2"
+    check:
+      metric: "building_depth_m"
+      operator: "lte"
+      value: 22.0
+    evidence:
+      how: "Measure building depth perpendicular to street"
+
+  # Commercial rules
+  - rule_code: "COM-001"
+    title: "Maximum FAR - commercial"
+    severity: "high"
+    applicability:
+      zone_type: ["commercial"]
+    check:
+      metric: "far"
+      operator: "lte"
+      value: 0.60
+    evidence:
+      how: "Total floor area / parcel area"
+
+  - rule_code: "COM-002"
+    title: "Maximum floors - commercial"
+    severity: "high"
+    applicability:
+      zone_type: ["commercial"]
+    check:
+      metric: "floor_count"
+      operator: "lte"
+      value: 2
+    evidence:
+      how: "Count building floors"
+
+  # Hotel rules
+  - rule_code: "HOT-001"
+    title: "Maximum TAKS - hotel"
+    severity: "high"
+    applicability:
+      zone_type: ["hotel"]
+    check:
+      metric: "taks"
+      operator: "lte"
+      value: 0.45
+    evidence:
+      how: "Building footprint area / parcel area"
+
+  - rule_code: "HOT-002"
+    title: "Maximum KAKS - hotel"
+    severity: "high"
+    applicability:
+      zone_type: ["hotel"]
+    check:
+      metric: "kaks"
+      operator: "lte"
+      value: 0.90
+    evidence:
+      how: "Total construction area / parcel area"
+
+  - rule_code: "HOT-003"
+    title: "Maximum floors - hotel"
+    severity: "high"
+    applicability:
+      zone_type: ["hotel"]
+    check:
+      metric: "floor_count"
+      operator: "lte"
+      value: 3
+    evidence:
+      how: "Count building floors"
+
+  # Public service rules
+  - rule_code: "PUB-001"
+    title: "Maximum FAR - public services"
+    severity: "high"
+    applicability:
+      zone_type: ["municipality_service", "official_institution", "social_facility", "cultural_facility", "education", "health"]
+    check:
+      metric: "far"
+      operator: "lte"
+      value: 1.00
+    evidence:
+      how: "Total floor area / parcel area"
+
+  - rule_code: "PUB-002"
+    title: "Maximum floors - public services"
+    severity: "high"
+    applicability:
+      zone_type: ["municipality_service", "official_institution", "social_facility", "cultural_facility", "education", "health"]
+    check:
+      metric: "floor_count"
+      operator: "lte"
+      value: 3
+    evidence:
+      how: "Count building floors"
+
+  # Daily facility rules
+  - rule_code: "DAY-001"
+    title: "Maximum FAR - daily facilities"
+    severity: "high"
+    applicability:
+      zone_type: ["daily_facility"]
+    check:
+      metric: "far"
+      operator: "lte"
+      value: 0.05
+    evidence:
+      how: "Total floor area / parcel area"
+
+  - rule_code: "DAY-002"
+    title: "Maximum height - daily facilities"
+    severity: "high"
+    applicability:
+      zone_type: ["daily_facility"]
+      condition: "no_mezzanine"
+    check:
+      metric: "building_height_m"
+      operator: "lte"
+      value: 4.50
+    evidence:
+      how: "Measure building height from ground to roof"
+
+  - rule_code: "DAY-003"
+    title: "Maximum height with mezzanine - daily facilities"
+    severity: "high"
+    applicability:
+      zone_type: ["daily_facility"]
+      condition: "has_mezzanine"
+    check:
+      metric: "building_height_m"
+      operator: "lte"
+      value: 5.50
+    evidence:
+      how: "Measure building height from ground to roof"
+
+# General requirements
+general_requirements:
+  - code: "GEN-001"
+    title: "Deprem Bölgesi (Earthquake Zone)"
+    description: "1. Derece deprem bölgesi özelliklerine uygun inşa edilecek"
+    severity: "critical"
+
+  - code: "GEN-002"
+    title: "Jeolojik-Jeoteknik Etüt (Geological Survey)"
+    description: "62123802-305.07/2058 sayılı Jeolojik-Jeoteknik Etüt Raporuna uyulacak"
+    severity: "critical"
+
+  - code: "GEN-003"
+    title: "Önlemli Alan 5.1 (Precautionary Area 5.1)"
+    description: "Mühendislik problemleri açısından önlemli alan - drenaj sistemi, istinat yapıları gerekli"
+    severity: "high"
+
+  - code: "GEN-004"
+    title: "İZSU Görüşü (Water Authority Approval)"
+    description: "Dere ıslah hattına paralel parsellerde İZSU görüşü zorunlu"
+    severity: "high"
+
+  - code: "GEN-005"
+    title: "Elektrik Hattı Mesafeleri (Power Line Clearances)"
+    description: "Kuvvetli Akım Tesisleri Yönetmeliği emniyet mesafelerine uyulacak"
+    severity: "high"
